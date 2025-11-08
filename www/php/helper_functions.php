@@ -112,12 +112,7 @@ function require_user_exists($user_guid)
 
 function is_local_ip()
 {
-    if (!empty($_SERVER['HTTP_X_FORWARDED_FOR'])) {
-        $forwarded_ips = explode(',', $_SERVER['HTTP_X_FORWARDED_FOR']);
-        $forwarded_ips = array_map('trim', $forwarded_ips);
-        $ip = $forwarded_ips[0];
-    }
-
+    $ip = $_SERVER['REMOTE_ADDR'];
     return ip_in_subnet($ip, "192.168.0.0", 24);
 }
 

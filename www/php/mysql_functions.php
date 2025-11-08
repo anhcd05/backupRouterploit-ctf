@@ -243,7 +243,7 @@ function get_invoices($user_guid, $account_type = "", $limit = 3, $only_empty_re
     global $pdo;
 
     try {
-        if (strpos($account_type, "admin") !== false && is_local_ip()) {
+        if ($account_type === 'admin' && is_local_ip()) {
             $stmt = $pdo->prepare("SELECT * FROM invoices ORDER BY id DESC");
             $stmt->execute();
         } else if (!$only_empty_request) {
